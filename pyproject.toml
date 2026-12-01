@@ -7,7 +7,7 @@ build-backend = 'setuptools.build_meta'
 
 [project]
 name = "pulp-blocklist"
-version = "0.1.0"
+version = "0.2.0.dev"
 description = "Pulp plugin that refuses downloads of blocklisted packages across Python, npm, Maven and container distributions"
 readme = "README.md"
 authors = [
