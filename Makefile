@@ -19,3 +19,8 @@ test:
 .PHONY: e2e
 e2e:
 	tests/e2e/run.sh
+
+.PHONY: release
+release:
+	@test -n "$(VERSION)" || { echo "usage: make release VERSION=0.1.0"; exit 1; }
+	scripts/release.sh $(VERSION)

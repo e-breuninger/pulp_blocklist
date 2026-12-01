@@ -30,8 +30,12 @@ echo "Support Ruby gems." > CHANGES/42.feature
 
 ## Releasing
 
-1. Set the release version in `pyproject.toml` and `pulp_blocklist/app/__init__.py`
-   (e.g. `0.1.0.dev` → `0.1.0`), run `towncrier build --version 0.1.0` and commit.
-2. Tag the commit with the version (`git tag 0.1.0`) and push the tag. The release
-   workflow builds the package, publishes it to PyPI and creates the GitHub release.
-3. Bump both files to the next development version (e.g. `0.2.0.dev`) and commit.
+```bash
+make release VERSION=0.1.0     # on a clean main with changelog snippets in CHANGES/
+git push origin main 0.1.0
+```
+
+`make release` sets the version, builds `CHANGES.md` from the snippets, commits and tags
+the release, then bumps `main` to the next development version (`0.2.0.dev`). Pushing
+the tag runs the release workflow, which publishes to PyPI and creates the GitHub
+release.
