@@ -6,7 +6,7 @@ class PulpBlocklistPluginAppConfig(PulpPluginAppConfig):
 
     name = "pulp_blocklist.app"
     label = "blocklist"
-    version = "0.1.0.dev"
+    version = "0.1.0"
     python_package_name = "pulp-blocklist"
     # Content and registry paths are matched without a domain segment
     domain_compatible = False
