@@ -1,0 +1,26 @@
+# Pulp all-in-one image with pulp_blocklist and the plugins it covers
+ARG BASE_IMAGE=quay.io/pulp/pulp-ci-centos10:3.121.0
+FROM ${BASE_IMAGE}
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+ARG PULPCORE_VERSION=3.124.0
+COPY . /src/pulp_blocklist
+RUN uv pip install --system \
+    "pulpcore[s3]==${PULPCORE_VERSION}" pulp-container pulp-python pulp-npm pulp-maven \
+    /src/pulp_blocklist \
+    -c /constraints.txt && \
+    rm -rf /root/.cache/uv
+
+USER pulp:pulp
+RUN PULP_STATIC_ROOT=/var/lib/operator/static/ PULP_CONTENT_ORIGIN=localhost \
+    /usr/local/bin/pulpcore-manager collectstatic --clear --noinput --link
+USER root:root
+
+RUN for plugin in pulp_container pulp_python; do \
+      ln "$(pip show "$plugin" | sed -n -e 's/Location: //p')/$plugin/app/webserver_snippets/nginx.conf" \
+        "/etc/nginx/pulp/$plugin.conf"; \
+    done
+
+COPY tests/e2e/settings/settings.py /etc/pulp/settings.py
+RUN mkdir -p /etc/pulp/blocklist && chown pulp:pulp /etc/pulp/blocklist

@@ -1,0 +1,4 @@
+CONTENT_ORIGIN = "http://localhost:8080"
+SECRET_KEY = "e2e-only"
+TOKEN_AUTH_DISABLED = True
+BLOCKLIST_CACHE_TTL = 1

@@ -1,0 +1,15 @@
+---
+services:
+  pulp:
+    build:
+      context: ../..
+      dockerfile: tests/e2e/Containerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-quay.io/pulp/pulp-ci-centos10:3.121.0}
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/pulp/api/v3/status/"]
+      interval: 10s
+      timeout: 5s
+      retries: 30

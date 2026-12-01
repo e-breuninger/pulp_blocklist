@@ -1,0 +1,5 @@
+# Rules exercised by run.sh
+pypi       six                 ==1.16.0          # e2e python
+npm        left-pad            <1.3.0            # e2e npm
+maven      junit:junit         [4.0,4.13.1)      # e2e maven
+container  library/alpine      3.18*             # e2e container
