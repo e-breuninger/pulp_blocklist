@@ -49,7 +49,7 @@ include = ["pulp_blocklist*"]
 [tool.towncrier]
 filename = "CHANGES.md"
 directory = "CHANGES/"
-title_format = "## {version} ({project_date}) {{: #{version} }}"
+title_format = "## {version} ({project_date})"
 template = "CHANGES/.TEMPLATE.md"
 issue_format = "[#{issue}](https://github.com/e-breuninger/pulp_blocklist/issues/{issue})"
 start_string = "[//]: # (towncrier release notes start)\n"
@@ -94,6 +94,7 @@ ignore = [
     "lint_requirements.txt",
     "unittest_requirements.txt",
     "Makefile",
+    "scripts/**",
     "CONTRIBUTING.md",
 ]
 
